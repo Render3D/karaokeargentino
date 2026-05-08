@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karaoke Argentino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Principal">
+    <div class="nav__inner">
+      <a href="#inicio" class="nav__logo">Karaoke<span> Argentino</span></a>
+      <ul class="nav__links" id="nav-links" role="list">
+        <li><a href="#inicio"  class="nav__link active">Inicio</a></li>
+        <li><a href="#karaoke" class="nav__link">Karaoke</a></li>
+        <li><a href="#tienda"  class="nav__link">Tienda</a></li>
+      </ul>
+      <div class="nav__right">
+        <button class="nav__cart-btn" id="cart-btn" aria-label="Abrir carrito">
+          🛒 Carrito
+          <span class="nav__cart-count" id="cart-count" aria-live="polite">0</span>
+        </button>
+        <button class="nav__burger" id="burger-btn" aria-label="Menú">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="section hero" id="inicio">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__grid-lines" aria-hidden="true">
+      <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+        <line x1="0"   y1="220" x2="1200" y2="320" stroke="white" stroke-width="0.6"/>
+        <line x1="0"   y1="400" x2="1200" y2="200" stroke="white" stroke-width="0.6"/>
+        <line x1="250" y1="0"   x2="400"  y2="700" stroke="white" stroke-width="0.6"/>
+        <line x1="750" y1="0"   x2="950"  y2="700" stroke="white" stroke-width="0.6"/>
+      </svg>
+    </div>
+    <div class="container hero__content">
+      <div class="hero__eyebrow">
+        <div class="hero__eyebrow-bar"></div>
+        <span class="hero__eyebrow-txt">12 Años haciéndonos compañía</span>
+      </div>
+      <h1 class="hero__title">
+        <span class="accent">CANTÁ</span><br>
+        <span class="outline">CON TODOS</span><br>
+        DESDE CASA
+      </h1>
+      <p class="hero__sub">
+        Buscá tus canciones favoritas, cantá con amigos en salas en vivo, y encontrá los mejores instrumentos para seguir haciendo música.
+      </p>
+      <div class="hero__ctas">
+        <a href="#karaoke" class="btn btn--primary btn--lg">🎤 Empezar a cantar</a>
+        <a href="#tienda"  class="btn btn--outline btn--lg">Ver instrumentos</a>
+      </div>
+      <div class="hero__stats">
+        <div><div class="hero__stat-n">2<em>K</em>+</div><div class="hero__stat-l">Canciones</div></div>
+        <div><div class="hero__stat-n">12<em>+</em></div><div class="hero__stat-l">Años activos</div></div>
+        <div><div class="hero__stat-n">98<em>%</em></div><div class="hero__stat-l">Satisfacción</div></div>
+      </div>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__card">
+        <div class="hero__card::before"></div>
+        <div class="hero__card-inner">
+          <span class="hero__mic">🎤</span>
+          <div class="hero__eq" id="hero-eq"></div>
+          <p class="hero__card-label">Voz en vivo...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KARAOKE -->
+  <section class="section karaoke-section" id="karaoke">
+    <div class="container">
+      <p class="eyebrow">🎵 Karaoke</p>
+      <h2 class="section-title">BUSCÁ TU CANCIÓN</h2>
+      <p class="section-sub" style="margin-bottom:var(--sp-8);">
+        Buscá cualquier tema, dale play, y cantá con la letra sincronizada en pantalla.
+      </p>
+      <div class="search-wrap">
+        <input class="search-input" id="song-search" type="search" placeholder="Buscá artista, canción o género..." autocomplete="off">
+        <button class="btn btn--primary" id="search-btn">🔍 Buscar</button>
+      </div>
+      <div class="songs-grid" id="songs-grid" role="list"></div>
+
+      <!-- SALAS -->
+      <div class="rooms-top">
+        <div>
+          <p class="eyebrow">🚪 Salas en vivo</p>
+          <h2 class="section-title">SALAS ACTIVAS</h2>
+        </div>
+        <button class="btn btn--gold" id="create-room-btn">+ Crear sala</button>
+      </div>
+      <div class="rooms-grid" id="rooms-grid" role="list"></div>
+
+      <!-- SALA ACTIVA: se muestra cuando el usuario entra a una sala -->
+      <div class="active-room-bar" id="active-room-bar">
+        <div class="active-room-info">
+          <h3 id="active-room-name">—</h3>
+          <p id="active-room-song">Sin canción activa</p>
+          <div class="active-room-members" id="active-room-members"></div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:var(--text-xs);color:var(--text-muted);letter-spacing:.1em;margin-bottom:4px;">CÓDIGO DE SALA</div>
+          <div class="active-room-code" id="active-room-code">—</div>
+        </div>
+        <button class="btn btn--outline btn--sm" id="leave-room-btn">✕ Salir de sala</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIENDA -->
+  <section class="section store-section" id="tienda">
+    <div class="container">
+      <p class="eyebrow">🎸 Tienda</p>
+      <h2 class="section-title">INSTRUMENTOS</h2>
+      <p class="section-sub" style="margin-bottom:var(--sp-8);">
+        Explorá el catálogo y comprá directo por WhatsApp. Rápido, sin vueltas.
+      </p>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría">
+        <button class="filter-btn active" data-cat="todos">Todos</button>
+        <button class="filter-btn" data-cat="guitarras">Guitarras</button>
+        <button class="filter-btn" data-cat="teclados">Teclados</button>
+        <button class="filter-btn" data-cat="bateria">Batería</button>
+        <button class="filter-btn" data-cat="viento">Viento</button>
+        <button class="filter-btn" data-cat="cuerdas">Cuerdas</button>
+        <button class="filter-btn" data-cat="accesorios">Accesorios</button>
+      </div>
+      <div class="products-grid" id="products-grid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__in">
+      <div class="footer__logo">Karaoke<span> Argentino</span></div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#inicio"  class="footer__link">Inicio</a>
+        <a href="#karaoke" class="footer__link">Karaoke</a>
+        <a href="#tienda"  class="footer__link">Tienda</a>
+      </nav>
+      <p class="footer__copy">© 2025 Karaoke Argentino — 12 años haciéndonos compañía</p>
+    </div>
+  </footer>
+
+  <!-- PLAYER BAR -->
+  <div class="player" id="player" role="region" aria-label="Reproductor">
+    <div class="player__info">
+      <div class="player__thumb"><img id="pl-thumb" src="" alt=""></div>
+      <div>
+        <div class="player__meta-title"  id="pl-title">—</div>
+        <div class="player__meta-artist" id="pl-artist">—</div>
+      </div>
+    </div>
+    <div class="player__controls">
+      <div class="player__prog">
+        <span class="player__time" id="pl-elapsed">0:00</span>
+        <div class="player__track" id="pl-track">
+          <div class="player__fill" id="pl-fill"></div>
+        </div>
+        <span class="player__time" id="pl-dur">0:00</span>
+      </div>
+      <button class="btn btn--gold btn--sm" id="sing-btn">🎤 Cantar</button>
+    </div>
+    <button class="player__close" id="pl-close" aria-label="Cerrar reproductor">✕</button>
+  </div>
+
+  <!-- KARAOKE MODAL -->
+  <div class="k-modal" id="k-modal" role="dialog" aria-modal="true" aria-label="Modo karaoke">
+    <button class="k-modal__close" id="k-modal-close">✕ Salir</button>
+    <div class="k-modal__video">
+      <div id="yt-player"></div>
+    </div>
+    <div class="k-modal__lyrics" id="k-lyrics"></div>
+    <div class="k-modal__status" id="k-status">⏱ Sincronizando letra...</div>
+  </div>
+
+  <!-- SALA MODAL -->
+  <div class="modal" id="room-modal" role="dialog" aria-modal="true" aria-label="Salas de karaoke">
+    <div class="modal__box">
+      <h2 class="modal__title">SALAS</h2>
+      <div class="modal__tabs">
+        <button class="modal__tab active" data-tab="crear">Crear sala</button>
+        <button class="modal__tab"        data-tab="unir">Unirse</button>
+      </div>
+      <div class="tab-panel on" id="tab-crear">
+        <div class="modal__field">
+          <label class="modal__label" for="room-name">Nombre de la sala</label>
+          <input class="modal__input" id="room-name" type="text" placeholder="Ej: Los Rolling de Palermo">
+        </div>
+        <div class="modal__field">
+          <label class="modal__label" for="room-host">Tu apodo</label>
+          <input class="modal__input" id="room-host" type="text" placeholder="Ej: Ricki">
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-unir">
+        <div class="modal__field">
+          <label class="modal__label" for="room-code">Código de sala</label>
+          <input class="modal__input" id="room-code" type="text" placeholder="ROCK99" maxlength="8" style="text-transform:uppercase;letter-spacing:.18em;font-size:1.2rem;text-align:center;">
+        </div>
+        <div class="modal__field">
+          <label class="modal__label" for="room-user">Tu apodo</label>
+          <input class="modal__input" id="room-user" type="text" placeholder="Ej: Sofi">
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--outline" style="flex:1" id="room-cancel-btn">Cancelar</button>
+        <button class="btn btn--gold"    style="flex:2" id="room-confirm-btn">Entrar 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRITO -->
+  <div class="cart-bg" id="cart-bg"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" role="complementary" aria-label="Carrito de compras">
+    <div class="cart-head">
+      <h2 class="cart-head__title">🛒 CARRITO</h2>
+      <button class="cart-x" id="cart-close-btn" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-foot">
+      <div class="cart-total">
+        <span class="cart-total__lbl">Total</span>
+        <span class="cart-total__val" id="cart-total">$0</span>
+      </div>
+      <button class="btn btn--whatsapp" id="wsp-btn" disabled style="width:100%;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Finalizar por WhatsApp
+      </button>
+      <p class="cart-wsp-note">Te mandamos el pedido detallado al chat 🎸</p>
+    </div>
+  </aside>
+
+  <!-- TOASTS -->
+  <div id="toast-box" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
